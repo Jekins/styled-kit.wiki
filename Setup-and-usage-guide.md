@@ -68,4 +68,5 @@ const StyledComponent = styled.div<{ foo: boolean; bar: 'first' | 'second' }>`
     ${mods.is('bar', 'first')`
         padding: 20px;
     `};
+`
 ```
