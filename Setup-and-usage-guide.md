@@ -1,4 +1,3 @@
-# Setup and usage guide
 ## Initializing
 
 Create a `config` with modifiers and values that can match them. The values can be strings, numbers and boolean:
