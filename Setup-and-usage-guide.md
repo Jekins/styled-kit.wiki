@@ -2,7 +2,7 @@
 
 Create a `config` with modifiers and values that can match them. The values can be strings, numbers and boolean:
 
-_Be sure to use `<const>` in front of the object!
+_Be sure to use `<const>` in front of the object!_
 ```ts
 const config = <const>{
     size: ['small', 'medium', 'large'],
