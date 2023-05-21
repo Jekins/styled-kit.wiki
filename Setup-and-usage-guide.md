@@ -1,9 +1,9 @@
 # Setup and usage guide
-## Инициализация
+## Initializing
 
-Создайте `config` с модификаторами и значениями, которые могут им соответствовать. Значениями могут быть строки, числа и boolean:
+Create a `config` with modifiers and values that can match them. The values can be strings, numbers and boolean:
 
-_Обязательно используйте `<const>` перед объектом!_
+_Be sure to use `<const>` in front of the object!
 ```ts
 const config = <const>{
     size: ['small', 'medium', 'large'],
@@ -12,7 +12,7 @@ const config = <const>{
 };
 ```
 
-Инициализируйте создание модификаторов относительно вашей конфигурации:
+Initialize the creation of modifiers relative to your configuration:
 ```ts
 import { initMods } from '@styled-kit/mods'
 
@@ -25,7 +25,7 @@ const config = <const>{
 const mods = initMods(config);
 ```
 
-Создайте типы для добавления типизации на основе ваших модификаторов и их значений:
+Create types to add typing based on your modifiers and their values:
 ```ts
 import { ModsConfigType, ModsType } from '@styled-kit/mods'
 
@@ -34,15 +34,15 @@ type ModsConfig = ModsConfigType<typeof config>;
 type Mods<M extends keyof ModsConfig, V extends ModsConfig[M] = undefined> = ModsType<ModsConfig, M, V>;
 ```
 
-## Использование
-Добавьте типы модификаторов, которые styled component может использовать с помощью созданного вами типа `Mods`:
+## Using
+Add the types of modifiers that the styled component can use with the `Mods` type you created:
 ```ts
 const StyledComponent = styled.div<Mods<'size', 'small' | 'medium'> & Mods<'spacing' | 'disabled'>>`
     ...
 `
 ```
 
-Используйте модификаторы для написания стилей в зависимости от их значений:
+Use modifiers to write styles depending on their values:
 ```ts
 const StyledComponent = styled.div<Mods<'size', 'small' | 'medium'> & Mods<'spacing' | 'disabled'>>`
     ${mods.size.small`
@@ -59,7 +59,7 @@ const StyledComponent = styled.div<Mods<'size', 'small' | 'medium'> & Mods<'spac
 `
 ```
 
-Пишите стили относительно модификаторов, которых нет в вашей конфигурации:
+Write styles regarding modifiers that are not in your configuration:
 ```ts
 const StyledComponent = styled.div<{ foo: boolean; bar: 'first' | 'second' }>`
     ${mods.is('foo')`
